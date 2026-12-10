@@ -31,7 +31,7 @@ Entregable: la API vive en Cloudflare y los riesgos técnicos están probados.
 | ID | Tarea | Qué incluye | Estado | Notas |
 |---|---|---|---|---|
 | F1-T1 | [Monorepo](dev/fase1-base-y-esqueleto/tarea1-monorepo/descripcion.md) | pnpm, TypeScript estricto, ESLint, Prettier, Vitest, `compartido`, estándares | Hecha | |
-| F1-T2 | [PostgreSQL local](dev/fase1-base-y-esqueleto/tarea2-postgresql-local/descripcion.md) | Docker en WSL con `ave_desarrollo` y `ave_pruebas`; `.env.example` | Pendiente | |
+| F1-T2 | [PostgreSQL local](dev/fase1-base-y-esqueleto/tarea2-postgresql-local/descripcion.md) | Docker en WSL con `ave_desarrollo` y `ave_pruebas`; `.env.example` | En curso | |
 | F1-T3 | [API en Cloudflare](dev/fase1-base-y-esqueleto/tarea3-api-en-cloudflare/descripcion.md) | Hono en Workers, Hyperdrive, Neon, `GET /salud`, pruebas en `workerd`, primer despliegue en `workers.dev` | Pendiente | Josh crea las cuentas de Cloudflare y Neon |
 | F1-T4 | [CI y despliegue](dev/fase1-base-y-esqueleto/tarea4-ci-y-despliegue/descripcion.md) | Actions con `revisar` y `test`, `dev` → prueba, Dependabot, `main` protegida | Pendiente | |
 | F1-T5 | [Prueba de los riesgos](dev/fase1-base-y-esqueleto/tarea5-prueba-de-riesgos/descripcion.md) | Transacción con bloqueo (`SELECT … FOR UPDATE`) a través de Hyperdrive con dos ventas a la vez; caché de una página de Astro en Workers con limpieza y «servir lo viejo si la API cae»; Service Bindings entre dos Workers; tiempo de procesador de Argon2id en Workers | Pendiente | Tope: un día por riesgo. Cada resultado termina en un ADR («funciona» o «no funciona y hacemos esto otro») |
