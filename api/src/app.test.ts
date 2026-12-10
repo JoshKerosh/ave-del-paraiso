@@ -1,3 +1,4 @@
+import { HTTPException } from 'hono/http-exception';
 import { describe, expect, it } from 'vitest';
 import { crearApp } from './app';
 
@@ -12,6 +13,34 @@ describe('errores de la API', () => {
     expect(respuesta.status).toBe(404);
     expect(await respuesta.json()).toEqual({
       error: { codigo: 'no_existe', mensaje: 'Esa dirección no existe.' },
+    });
+  });
+
+  it('un corte de Hono conserva su código y responde con el formato de error', async () => {
+    const app = crearApp({ revisarBase: baseQueContesta });
+    app.get('/prohibido', () => {
+      throw new HTTPException(403);
+    });
+
+    const respuesta = await app.request('/prohibido');
+
+    expect(respuesta.status).toBe(403);
+    expect(await respuesta.json()).toEqual({
+      error: { codigo: 'sin_permiso', mensaje: 'No hay permiso para hacer esto.' },
+    });
+  });
+
+  it('un corte con un código sin mensaje propio responde con el mensaje general', async () => {
+    const app = crearApp({ revisarBase: baseQueContesta });
+    app.get('/raro', () => {
+      throw new HTTPException(418);
+    });
+
+    const respuesta = await app.request('/raro');
+
+    expect(respuesta.status).toBe(418);
+    expect(await respuesta.json()).toEqual({
+      error: { codigo: 'no_se_pudo', mensaje: 'No se pudo completar la petición.' },
     });
   });
 
