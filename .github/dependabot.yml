@@ -1,0 +1,27 @@
+# Dependabot propone subir versiones: las del repo van fijas (sin ^), así que alguien tiene que subirlas (F1-T4).
+# Cada actualización llega como un PR contra dev, y pasa por CI antes de entrar.
+version: 2
+
+updates:
+  # Dependencias de pnpm de todo el monorepo (un solo pnpm-lock.yaml en la raíz).
+  - package-ecosystem: npm
+    directory: /
+    target-branch: dev
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: America/Costa_Rica
+    versioning-strategy: increase
+    commit-message:
+      prefix: 'Dependencias:'
+
+  # Las Actions del workflow (fijas por commit).
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: dev
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: America/Costa_Rica
+    commit-message:
+      prefix: 'Actions:'

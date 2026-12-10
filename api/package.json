@@ -1,0 +1,19 @@
+{
+  "name": "api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file=../.env node_modules/wrangler/bin/wrangler.js dev",
+    "tipos": "wrangler types",
+    "typecheck": "wrangler types --check && tsc --noEmit"
+  },
+  "dependencies": {
+    "compartido": "workspace:*",
+    "hono": "4.13.24",
+    "postgres": "4.3.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "wrangler": "4.172.1"
+  }
+}

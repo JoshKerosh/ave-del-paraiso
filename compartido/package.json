@@ -1,0 +1,12 @@
+{
+  "name": "compartido",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./src/*.ts",
+    "./*.test": null
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}

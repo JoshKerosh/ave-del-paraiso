@@ -1,0 +1,61 @@
+# Revisa y prueba cada cambio que llega a dev o a main, y cada PR (F1-T4).
+# El despliegue a Cloudflare se suma en F1-T5.
+name: CI
+
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+
+# Solo lectura: este workflow no escribe nada en el repo.
+permissions:
+  contents: read
+
+# Si llega otro push a la misma rama, se cancela la revisión vieja.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  revisar:
+    # Este nombre es el check que exige la protección de main: si cambia, hay que cambiarlo allá también.
+    name: Revisar y probar
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    # PostgreSQL desechable: vive lo que dura la revisión y no tiene datos, así que su contraseña no es un secreto.
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: ave
+          POSTGRES_PASSWORD: ave-ci-desechable
+          POSTGRES_DB: ave_pruebas
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ave -d ave_pruebas"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+
+    env:
+      DATABASE_URL_PRUEBAS: postgres://ave:ave-ci-desechable@127.0.0.1:5432/ave_pruebas
+
+    steps:
+      # Las Actions van fijas por commit (no por etiqueta, que se puede mover); Dependabot las actualiza.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Sin "version": toma la de "packageManager" en package.json.
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm revisar
+      - run: pnpm test

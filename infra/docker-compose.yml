@@ -1,0 +1,32 @@
+# PostgreSQL local para desarrollo y pruebas (F1-T2).
+# Se levanta desde la raíz del repo:
+#   wsl docker compose --env-file .env -f infra/docker-compose.yml up -d
+name: ave-del-paraiso
+
+services:
+  postgres:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?Falta POSTGRES_USER en .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD en .env}
+      POSTGRES_DB: ave_desarrollo
+      TZ: UTC
+    ports:
+      # Solo en esta computadora: la base no se ve desde la red.
+      # 5433 y no 5432, para no chocar con el PostgreSQL de otros proyectos.
+      # POSTGRES_PUERTO en .env lo cambia si hace falta.
+      - 127.0.0.1:${POSTGRES_PUERTO:-5433}:5432
+    volumes:
+      # PostgreSQL 18 guarda los datos dentro de /var/lib/postgresql.
+      - datos:/var/lib/postgresql
+      # Se ejecuta solo la primera vez, con el volumen vacío.
+      - ./postgres/crear-bases.sql:/docker-entrypoint-initdb.d/crear-bases.sql:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U "$$POSTGRES_USER" -d ave_desarrollo']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  datos:
