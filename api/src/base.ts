@@ -1,8 +1,27 @@
 import postgres from 'postgres';
 import type { RevisarBase } from './salud/salud';
 
-/** Segundos que se espera a que la base acepte la conexión antes de darla por caída. */
+/** Segundos que se espera a que la base acepte la conexión. */
 const SEGUNDOS_PARA_CONECTAR = 5;
+/** Milisegundos que se espera la respuesta de `SELECT 1` una vez conectada. */
+const MILISEGUNDOS_PARA_CONTESTAR = 3000;
+/** Segundos que se espera a cerrar la conexión antes de cortarla. */
+const SEGUNDOS_PARA_CERRAR = 1;
+
+/** Falla si `promesa` no termina en `milisegundos`. Así una base que no contesta no cuelga la petición. */
+export async function conTiempoMaximo<T>(promesa: Promise<T>, milisegundos: number): Promise<T> {
+  let temporizador: ReturnType<typeof setTimeout> | null = null;
+  const vencida = new Promise<never>((_, rechazar) => {
+    temporizador = setTimeout(() => {
+      rechazar(new Error(`No terminó en ${String(milisegundos)} ms`));
+    }, milisegundos);
+  });
+  try {
+    return await Promise.race([promesa, vencida]);
+  } finally {
+    clearTimeout(temporizador);
+  }
+}
 
 /**
  * Revisa la base con `SELECT 1` a través de Hyperdrive.
@@ -17,9 +36,10 @@ export function crearRevisarBase(hyperdrive: Hyperdrive): RevisarBase {
       connect_timeout: SEGUNDOS_PARA_CONECTAR,
     });
     try {
-      await sql`SELECT 1`;
+      // connect_timeout solo limita la conexión: si la base acepta pero no contesta, esto corta.
+      await conTiempoMaximo(sql`SELECT 1`.execute(), MILISEGUNDOS_PARA_CONTESTAR);
     } finally {
-      await sql.end();
+      await sql.end({ timeout: SEGUNDOS_PARA_CERRAR });
     }
   };
 }
