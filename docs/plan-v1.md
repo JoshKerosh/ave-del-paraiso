@@ -2,7 +2,7 @@
 
 La v1 es lo necesario para vender. Va por fases, en orden y sin fecha fija. Cada fase entrega algo completo que se le puede mostrar a Mar ([ADR 0008](decisiones/0008-plan-por-rebanadas.md), con el orden del [ADR 0011](decisiones/0011-orden-de-las-fases.md)). Cada tarea tiene su «Listo cuando»; no se pasa a la siguiente hasta cumplirlo.
 
-**Tarea actual: F1-T4 · CI.** (Su plan está propuesto y falta el sí de Josh.)
+**Tarea actual: F1-T4 · CI.**
 
 Este archivo es la única fuente del estado de las tareas ([ADR 0010](decisiones/0010-registro-de-desarrollo-y-decisiones.md)). Estados: Pendiente, En curso, Hecha.
 
@@ -33,7 +33,7 @@ Entregable: la API corre en local contra PostgreSQL, después vive en Cloudflare
 | F1-T1 | [Monorepo](dev/fase1-base-y-esqueleto/tarea1-monorepo/descripcion.md) | pnpm, TypeScript estricto, ESLint, Prettier, Vitest, `compartido`, estándares | Hecha | |
 | F1-T2 | [PostgreSQL local](dev/fase1-base-y-esqueleto/tarea2-postgresql-local/descripcion.md) | Docker en WSL con `ave_desarrollo` y `ave_pruebas`; `.env.example` | Hecha | Puerto 5433; la API se conectó en F1-T3 |
 | F1-T3 | [API local](dev/fase1-base-y-esqueleto/tarea3-api-local/descripcion.md) | Hono con `wrangler dev`, Hyperdrive local → `ave_desarrollo`, `GET /salud`, errores con un solo formato, pruebas en `workerd` contra `ave_pruebas` | Hecha | Pruebas con `@cloudflare/vitest-plugin` (acepta Vitest 5) |
-| F1-T4 | [CI](dev/fase1-base-y-esqueleto/tarea4-ci/descripcion.md) | Actions con `revisar` y `test` y una base desechable, Dependabot, `main` protegida | Pendiente | |
+| F1-T4 | [CI](dev/fase1-base-y-esqueleto/tarea4-ci/descripcion.md) | Actions con `revisar` y `test` y una base desechable, Dependabot, `main` protegida | En curso | |
 | F1-T5 | [API en la nube](dev/fase1-base-y-esqueleto/tarea5-api-en-la-nube/descripcion.md) | Cuentas de Cloudflare y Neon, Hyperdrive sin caché, primer despliegue en `workers.dev`, `dev` → prueba automático | Pendiente | Josh crea las cuentas; la cadena de Neon no pasa por el chat |
 | F1-T6 | [Prueba de los riesgos](dev/fase1-base-y-esqueleto/tarea6-prueba-de-riesgos/descripcion.md) | Transacción con bloqueo (`SELECT … FOR UPDATE`) a través de Hyperdrive con dos ventas a la vez; caché de una página de Astro en Workers con limpieza y «servir lo viejo si la API cae»; Service Bindings entre dos Workers; tiempo de procesador de Argon2id en Workers | Pendiente | Tope: un día por riesgo. Cada resultado termina en un ADR («funciona» o «no funciona y hacemos esto otro») |
 
