@@ -59,6 +59,8 @@ export default defineConfig(
     '**/.wrangler/**',
     '**/coverage/**',
     'prototipo/**',
+    // Lo genera `wrangler types`; se regenera, no se edita.
+    '**/worker-configuration.d.ts',
   ]),
 
   {

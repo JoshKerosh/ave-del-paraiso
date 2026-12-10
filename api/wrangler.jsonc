@@ -1,0 +1,20 @@
+// Configuración del Worker de la API. Sin secretos: las cadenas de conexión viven en .env
+// (local) y en Hyperdrive (nube, F1-T5).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ave-api",
+  "main": "src/index.ts",
+  // Versión de las reglas de Workers que usa la API; se sube a mano, nunca sola.
+  "compatibility_date": "2026-12-01",
+  // postgres.js necesita los módulos de Node (net, tls, crypto).
+  "compatibility_flags": ["nodejs_compat"],
+  "hyperdrive": [
+    {
+      "binding": "BASE",
+      // En local este id no se usa: wrangler toma la base de
+      // CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_BASE (en .env).
+      // El id real del Hyperdrive sobre Neon llega con el entorno "prueba" en F1-T5.
+      "id": "00000000000000000000000000000000",
+    },
+  ],
+}

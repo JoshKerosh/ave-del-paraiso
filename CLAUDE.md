@@ -63,7 +63,8 @@ Se crean en la fase 1; actualiza esta lista cuando existan.
 
 - `pnpm install`: instala todo el monorepo.
 - `wsl docker compose --env-file .env -f infra/docker-compose.yml up -d`: levanta PostgreSQL local (Docker vive en WSL).
-- `pnpm --filter api dev`: API en modo desarrollo (`wrangler dev`).
+- `pnpm --filter api dev`: API en modo desarrollo (`wrangler dev`, en http://127.0.0.1:8787). Lee `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_BASE` del `.env`.
+- `pnpm --filter api tipos`: regenera `api/worker-configuration.d.ts` después de cambiar `wrangler.jsonc` (`pnpm typecheck` avisa si quedó viejo).
 - `pnpm --filter panel dev`: Panel en modo desarrollo.
 - `pnpm --filter sitio dev`: página en modo desarrollo.
 - `pnpm db:generar` y `pnpm db:migrar`: migraciones de Drizzle.
@@ -72,4 +73,4 @@ Se crean en la fase 1; actualiza esta lista cuando existan.
 - `pnpm revisar`: tipos, lint y formato (sin cambiar nada).
 - `pnpm formatear`: arregla el formato y lo que ESLint pueda arreglar solo.
 
-pnpm 12 va instalado con `npm install -g pnpm@12.21.0` (no con corepack). Ya existen: `pnpm install`, `pnpm typecheck`, `pnpm revisar`, `pnpm formatear` y `pnpm test`.
+pnpm 12 va instalado con `npm install -g pnpm@12.21.0` (no con corepack). Ya existen: `pnpm install`, `pnpm typecheck`, `pnpm revisar`, `pnpm formatear`, `pnpm test` (necesita PostgreSQL arriba: la API se prueba contra `ave_pruebas`), `pnpm --filter api dev` y `pnpm --filter api tipos`.

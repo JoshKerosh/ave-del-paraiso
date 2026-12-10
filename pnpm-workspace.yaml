@@ -7,3 +7,9 @@ packages:
 
 # No instala si la versión de Node no cumple "engines" del package.json.
 engineStrict: true
+
+# Paquetes que pueden correr scripts al instalarse (pnpm los bloquea por defecto).
+# esbuild y workerd bajan su programa para Windows; los usa wrangler (F1-T3).
+allowBuilds:
+  esbuild: true
+  workerd: true
