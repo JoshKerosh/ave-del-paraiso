@@ -41,6 +41,8 @@ jobs:
 
     env:
       DATABASE_URL_PRUEBAS: postgres://ave:ave-ci-desechable@127.0.0.1:5432/ave_pruebas
+      # Wrangler no manda telemetría de uso (decisión de Josh, F1-T5).
+      WRANGLER_SEND_METRICS: 'false'
 
     steps:
       # Las Actions van fijas por commit (no por etiqueta, que se puede mover); Dependabot las actualiza.

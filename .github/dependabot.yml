@@ -1,5 +1,6 @@
 # Dependabot propone subir versiones: las del repo van fijas (sin ^), así que alguien tiene que subirlas (F1-T4).
 # Cada actualización llega como un PR contra dev, y pasa por CI antes de entrar.
+# Dependabot lee este archivo desde main (la rama por defecto): un cambio aquí rige cuando llega a main.
 version: 2
 
 updates:
@@ -14,6 +15,15 @@ updates:
     versioning-strategy: increase
     commit-message:
       prefix: 'Dependencias:'
+    # Parches y cambios menores llegan juntos en un solo PR por semana; los mayores, cada uno aparte,
+    # porque pueden pedir cambios en el código.
+    groups:
+      menores:
+        update-types: [minor, patch]
+    ignore:
+      # Los tipos de Node van con la versión de Node del proyecto (.nvmrc): se suben a mano junto con Node.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
 
   # Las Actions del workflow (fijas por commit).
   - package-ecosystem: github-actions
@@ -25,3 +35,6 @@ updates:
       timezone: America/Costa_Rica
     commit-message:
       prefix: 'Actions:'
+    groups:
+      actions:
+        patterns: ['*']
