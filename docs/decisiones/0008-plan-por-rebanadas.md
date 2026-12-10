@@ -1,6 +1,6 @@
 # 0008 · Plan por rebanadas verticales
 
-Estado: Aceptada · 2026-11-23
+Estado: Reemplazada por 0011 · 2026-11-23
 
 ## Contexto
 

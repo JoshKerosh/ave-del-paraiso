@@ -16,6 +16,7 @@ Un ADR (Architecture Decision Record) es un archivo corto que registra una decis
 | [0005](0005-ventas-sin-senal-en-v2.md) | Ventas sin señal en la v2 | Aceptada |
 | [0006](0006-respaldos-con-github-actions.md) | Respaldos con GitHub Actions a R2 | Aceptada |
 | [0007](0007-ramas-dev-y-main.md) | Ramas: dev es prueba, main es producción | Aceptada |
-| [0008](0008-plan-por-rebanadas.md) | Plan por rebanadas verticales | Aceptada |
+| [0008](0008-plan-por-rebanadas.md) | Plan por rebanadas verticales | Reemplazada por 0011 |
 | [0009](0009-estandares-con-niveles.md) | Estándares con niveles y excepciones con razón | Aceptada |
 | [0010](0010-registro-de-desarrollo-y-decisiones.md) | Registro de desarrollo fuera de git; decisiones en ADRs | Aceptada |
+| [0011](0011-orden-de-las-fases.md) | Orden de las fases: primero local, el Panel antes que la página | Aceptada |

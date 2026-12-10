@@ -31,7 +31,7 @@ Actualizado el 23 de noviembre de 2026. Reemplaza la versión del 22 de noviembr
 | ¿Qué entra en la v1? | Lo necesario para vender (ver abajo) | Decidido |
 | ¿Se puede vender sin señal? | En la v2. En la v1 el Panel se instala en el teléfono pero necesita señal | Decidido ([ADR 0005](decisiones/0005-ventas-sin-senal-en-v2.md)) |
 | ¿Qué tablas se crean? | Solo las de la versión en curso: 16 en la v1, las otras 9 con la v2 | Decidido ([ADR 0004](decisiones/0004-solo-tablas-de-la-version.md)) |
-| ¿Plan de Workers? | Gratis para empezar. Argon2id puede pedir el plan de USD 5 (más tiempo de procesador) | **Por decidir**: se mide en F1-T5 |
+| ¿Plan de Workers? | Gratis para empezar. Argon2id puede pedir el plan de USD 5 (más tiempo de procesador) | **Por decidir**: se mide en F1-T6 |
 | ¿Instagram? | v2. Necesita cuenta profesional conectada a una página de Facebook | Decidido |
 | ¿Cómo se hace el PDF? | v2. Plantilla HTML fija en el repo. Sin servidor, se convierte con Cloudflare Browser Rendering u otra opción que se elige en la v2 | Decidido (herramienta por decidir en la v2) |
 | ¿Monitor y errores? | Sentry (gratis, 1 usuario) y UptimeRobot (gratis, cada 5 minutos) | Decidido |
