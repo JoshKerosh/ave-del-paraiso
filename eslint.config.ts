@@ -5,15 +5,14 @@ import type { Linter } from 'eslint';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
-import { IMPORTS_PROHIBIDOS, PAQUETES } from './paquetes';
+import { IMPORTS_PROHIBIDOS } from './paquetes';
+import { patronDePaquetes, sinSalirDelPaquete } from './reglas-eslint';
 
-/** Dirección de las dependencias entre paquetes (SOLID): una regla por paquete. */
+/**
+ * Dirección de las dependencias entre paquetes (SOLID): qué paquetes no puede importar cada uno.
+ * Que un import relativo no salga de su paquete lo cuida la regla paquetes/sin-salir-del-paquete.
+ */
 function reglasDeDependencias(): Linter.Config[] {
-  // Entrar a otro paquete con rutas relativas (../../compartido/src/…) se salta sus "exports".
-  const sinRutasRelativas = {
-    regex: `^(\\.\\./)+(${PAQUETES.join('|')})(/|$)`,
-    message: 'Importá otro paquete por su nombre (por ejemplo, "compartido/dinero"), no con ../',
-  };
   return Object.entries(IMPORTS_PROHIBIDOS).map(([paquete, prohibidos]) => ({
     files: [`${paquete}/**/*.ts`, `${paquete}/**/*.tsx`],
     rules: {
@@ -21,9 +20,8 @@ function reglasDeDependencias(): Linter.Config[] {
         'error',
         {
           patterns: [
-            sinRutasRelativas,
             {
-              group: prohibidos.flatMap((otro) => [otro, `${otro}/*`]),
+              regex: patronDePaquetes(prohibidos),
               message: `${paquete} no puede depender de ese paquete. Si es una regla compartida, va en compartido.`,
             },
           ],
@@ -47,8 +45,12 @@ const reglasDeCodigoLimpio: Linter.RulesRecord = {
     { selector: 'variable', modifiers: ['const', 'global'], format: ['camelCase', 'UPPER_CASE'] },
     { selector: 'typeLike', format: ['PascalCase'] },
     { selector: 'enumMember', format: ['PascalCase', 'UPPER_CASE'] },
-    // Las propiedades y los imports siguen el formato de quien los define (por ejemplo, 'no-console').
-    { selector: ['objectLiteralProperty', 'typeProperty', 'import'], format: null },
+    // Las propiedades, los métodos de objetos y los imports siguen el formato de quien los define
+    // (por ejemplo, 'no-console', o ImportDeclaration en una regla de ESLint).
+    {
+      selector: ['objectLiteralProperty', 'objectLiteralMethod', 'typeProperty', 'import'],
+      format: null,
+    },
   ],
 };
 
@@ -82,6 +84,10 @@ export default defineConfig(
   },
 
   ...reglasDeDependencias(),
+  {
+    plugins: { paquetes: { rules: { 'sin-salir-del-paquete': sinSalirDelPaquete } } },
+    rules: { 'paquetes/sin-salir-del-paquete': 'error' },
+  },
 
   // Excepciones (eslint-disable): siempre una regla concreta y con su razón después de "--".
   comentarios.recommended,
